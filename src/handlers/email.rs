@@ -20,16 +20,12 @@ pub async fn send_contact_email(
 ) -> Result<HttpResponse> {
     let req = request.into_inner();
 
-    if req.email.is_empty()
-        || req.firstname.is_empty()
-        || req.lastname.is_empty()
-        || req.content.is_empty()
-    {
+    if req.email.is_empty() || req.firstname.is_empty() || req.content.is_empty() {
         return Ok(HttpResponse::BadRequest().json(json!({
             "success": false,
             "error": {
                 "code": "VALIDATION_ERROR",
-                "message": "email, firstname, lastname and content are required"
+                "message": "email, firstname and content are required"
             }
         })));
     }
